@@ -1,0 +1,280 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#121212">
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <title>Nyimbo za Dini</title>
+    <style>
+        :root { --bg: #121212; --card: #1e1e1e; --gold: #d4af37; --text: #ffffff; --muted: #a0a0a0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 85px; }
+        
+        header { padding: 18px 16px 10px; position: sticky; top: 0; background: rgba(18,18,18,0.95); z-index: 10; backdrop-filter: blur(10px); }
+        h1 { font-size: 22px; color: var(--gold); margin-bottom: 12px; }
+        .search-box, .form-input { width: 100%; padding: 12px 16px; border-radius: 14px; border: 1px solid #333; background: var(--card); color: white; font-size: 15px; outline: none; margin-bottom: 12px; }
+        
+        .chips { display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 14px; scrollbar-width: none; }
+        .chips::-webkit-scrollbar { display: none; }
+        .chip { padding: 8px 16px; border-radius: 20px; background: var(--card); color: var(--text); border: 1px solid #333; white-space: nowrap; font-size: 13px; cursor: pointer; }
+        .chip.active { background: var(--gold); color: #000; font-weight: bold; border-color: var(--gold); }
+        
+        .section { display: none; padding: 0 16px; }
+        .section.active { display: block; }
+
+        .song-list { display: flex; flex-direction: column; gap: 12px; }
+        .song-card { display: flex; align-items: center; background: var(--card); padding: 10px; border-radius: 14px; gap: 12px; cursor: pointer; }
+        .song-card img { width: 68px; height: 68px; border-radius: 10px; object-fit: cover; background: #333; }
+        .song-info { flex: 1; }
+        .song-title { font-size: 16px; font-weight: bold; margin-bottom: 4px; }
+        .song-artist { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+        .badge { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 8px; background: rgba(212, 175, 55, 0.15); color: var(--gold); }
+        .play-icon { color: var(--gold); font-size: 26px; padding-right: 6px; }
+
+        /* Cards & Buttons */
+        .info-card { background: var(--card); padding: 18px; border-radius: 16px; margin-bottom: 16px; border: 1px solid #2a2a2a; }
+        .info-card h2 { color: var(--gold); font-size: 18px; margin-bottom: 8px; }
+        .info-card p { color: #ccc; font-size: 14px; line-height: 1.5; margin-bottom: 12px; }
+        .btn-gold { width: 100%; padding: 14px; border-radius: 30px; border: none; background: var(--gold); color: #000; font-weight: bold; font-size: 15px; cursor: pointer; text-align: center; display: block; text-decoration: none; }
+        .btn-green { width: 100%; padding: 14px; border-radius: 30px; border: none; background: #25D366; color: #000; font-weight: bold; font-size: 15px; cursor: pointer; text-align: center; display: block; text-decoration: none; margin-top: 10px; }
+
+        /* Fullscreen Smart Player Modal (16:9 HD Aspect Ratio) */
+        .player-modal { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 100; overflow-y: auto; padding: 16px; flex-direction: column; }
+        .player-modal.open { display: flex; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .close-btn { background: var(--card); border: none; color: white; padding: 8px 14px; border-radius: 20px; font-size: 14px; cursor: pointer; }
+        
+        .media-box { width: 100%; max-width: 800px; margin: 0 auto 16px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
+        iframe, video { width: 100%; height: 100%; border: none; display: block; }
+        audio { width: 100%; margin-top: 8px; }
+        
+        .lyrics-box { background: var(--card); padding: 16px; border-radius: 14px; flex: 1; margin-top: 14px; }
+        .lyrics-box h3 { color: var(--gold); font-size: 15px; margin-bottom: 8px; }
+        .lyrics-text { font-size: 15px; line-height: 1.6; white-space: pre-line; color: #e0e0e0; }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #181818; border-top: 1px solid #2a2a2a; display: flex; justify-content: space-around; padding: 10px 0; z-index: 50; }
+        .nav-item { color: var(--muted); text-align: center; font-size: 12px; cursor: pointer; flex: 1; }
+        .nav-item.active { color: var(--gold); font-weight: bold; }
+        .nav-icon { font-size: 20px; display: block; margin-bottom: 2px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 id="pageTitle">Nyimbo za Dini</h1>
+</header>
+
+<!-- TAB 1: NYIMBO -->
+<div id="tab-songs" class="section active">
+    <input type="text" id="searchInput" class="search-box" placeholder="Tafuta wimbo, kwaya, au maneno..." oninput="loadSongs()">
+    
+    <div class="chips" id="denomChips" style="padding-left:0; padding-right:0;">
+        <div class="chip active" onclick="selectDenom(null, this)">Zote</div>
+    </div>
+
+    <div class="song-list" id="songList"></div>
+</div>
+
+<!-- TAB 2: TUMA WIMBO WAKO -->
+<div id="tab-submit" class="section">
+    <div class="info-card">
+        <h2>Tuma Wimbo Wako / Kwaya</h2>
+        <p>Je, wewe ni mwimbaji binafsi au kiongozi wa kwaya? Jaza fomu hii ili tuweke wimbo wako kwenye app ufikie waumini wengi zaidi bure.</p>
+        
+        <input type="text" id="subName" class="form-input" placeholder="Jina lako au Jina la Kwaya *">
+        <input type="text" id="subPhone" class="form-input" placeholder="Namba ya Simu / WhatsApp *">
+        <input type="text" id="subTitle" class="form-input" placeholder="Jina la Wimbo *">
+        <input type="text" id="subDenom" class="form-input" placeholder="Dhehebu (mf. Roman Catholic, Sabato) *">
+        <input type="url" id="subLink" class="form-input" placeholder="Link ya YouTube ya wimbo (kama ipo)">
+        
+        <button class="btn-gold" onclick="submitSongForm()">Tuma Maombi Sasa</button>
+        <p id="subStatus" style="margin-top:12px; text-align:center; color: var(--gold);"></p>
+    </div>
+</div>
+
+<!-- TAB 3: CHANGIA & WASILIANA -->
+<div id="tab-support" class="section">
+    <div class="info-card">
+        <h2>🙏 Changia Huduma Hii</h2>
+        <p>App hii inakuletea nyimbo za dini bila usumbufu. Unaweza kusapoti gharama za uendeshaji na intaneti kwa kuchangia kiasi chochote:</p>
+        <div style="background:#121212; padding:14px; border-radius:12px; margin-bottom:12px; border:1px dashed var(--gold);">
+            <p style="margin:0; color:white;"><strong>M-Pesa / Mixx by Yas:</strong> 07XX XXX XXX</p>
+            <p style="margin:4px 0 0; color:var(--gold);"><strong>Jina:</strong> HOYANGA</p>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <h2>📞 Wasiliana Nasi & Matangazo</h2>
+        <p>Kwa maoni, msaada wa kiufundi, au kuweka tangazo la biashara yako ndani ya app hii, wasiliana nasi moja kwa moja:</p>
+        <a href="https://wa.me/255700000000?text=Habari,%20nimependa%20App%20ya%20Nyimbo%20za%20Dini" target="_blank" class="btn-green">
+            💬 Chati Nasi WhatsApp
+        </a>
+    </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+    <div class="nav-item active" onclick="switchTab('songs', 'Nyimbo za Dini', this)">
+        <span class="nav-icon">🎵</span>Nyimbo
+    </div>
+    <div class="nav-item" onclick="switchTab('submit', 'Tuma Wimbo', this)">
+        <span class="nav-icon">📤</span>Tuma Wimbo
+    </div>
+    <div class="nav-item" onclick="switchTab('support', 'Changia & Mawasiliano', this)">
+        <span class="nav-icon">❤️</span>Changia
+    </div>
+</nav>
+
+<!-- SMART PLAYER MODAL -->
+<div class="player-modal" id="playerModal">
+    <div class="top-bar">
+        <button class="close-btn" onclick="closePlayer()">↓ Rudi Nyuma</button>
+        <span id="playerBadge" class="badge"></span>
+    </div>
+    
+    <div class="media-box" id="mediaContainer"></div>
+
+    <h2 id="playerTitle" style="font-size: 20px; margin-bottom: 4px;"></h2>
+    <p id="playerArtist" style="color: var(--muted); margin-bottom: 10px;"></p>
+
+    <div class="lyrics-box">
+        <h3>Maneno ya Wimbo (Lyrics)</h3>
+        <div id="playerLyrics" class="lyrics-text"></div>
+    </div>
+</div>
+
+<script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register("{% static 'sw.js' %}").catch(() => {});
+    }
+
+    let selectedDenom = null;
+
+    function switchTab(tabId, title, el) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById('tab-' + tabId).classList.add('active');
+        document.getElementById('pageTitle').innerText = title;
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    async function loadDenominations() {
+        const res = await fetch('/api/denominations/');
+        const data = await res.json();
+        const container = document.getElementById('denomChips');
+        data.forEach(d => {
+            const chip = document.createElement('div');
+            chip.className = 'chip';
+            chip.innerText = d.name;
+            chip.onclick = () => selectDenom(d.id, chip);
+            container.appendChild(chip);
+        });
+    }
+
+    function selectDenom(id, el) {
+        selectedDenom = id;
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+        loadSongs();
+    }
+
+    async function loadSongs() {
+        const q = document.getElementById('searchInput').value;
+        let url = `/api/songs/?search=${encodeURIComponent(q)}`;
+        if (selectedDenom) url += `&denomination=${selectedDenom}`;
+        
+        const res = await fetch(url);
+        const songs = await res.json();
+        const list = document.getElementById('songList');
+        list.innerHTML = '';
+
+        if (songs.length === 0) {
+            list.innerHTML = '<p style="text-align:center; color:#888; margin-top:30px;">Hakuna nyimbo zilizopatikana.</p>';
+            return;
+        }
+
+        songs.forEach(song => {
+            const card = document.createElement('div');
+            card.className = 'song-card';
+            card.onclick = () => openPlayer(song);
+            card.innerHTML = `
+                <img src="${song.thumbnail}" alt="cover">
+                <div class="song-info">
+                    <div class="song-title">${song.title}</div>
+                    <div class="song-artist">${song.artist_or_choir}</div>
+                    <span class="badge">${song.denomination_name} • ${song.category_name || 'Wimbo'}</span>
+                </div>
+                <div class="play-icon">▶</div>
+            `;
+            list.appendChild(card);
+        });
+    }
+
+    function openPlayer(song) {
+        document.getElementById('playerTitle').innerText = song.title;
+        document.getElementById('playerArtist').innerText = song.artist_or_choir;
+        document.getElementById('playerBadge').innerText = `${song.denomination_name} • ${song.category_name || ''}`;
+        document.getElementById('playerLyrics').innerText = song.lyrics || "Maneno ya wimbo huu bado hayajawekwa.";
+
+        const container = document.getElementById('mediaContainer');
+        container.innerHTML = '';
+
+        // Ongeza View Count
+        fetch(`/api/songs/${song.id}/view/`, { method: 'POST' }).catch(() => {});
+
+        if (song.youtube_video_id) {
+            // Cheza YouTube Embed katika ubora wa juu (HD 1080p)
+            container.innerHTML = `<iframe src="https://www.youtube.com/embed/${song.youtube_video_id}?autoplay=1&playsinline=1&rel=0&vq=hd1080&enablejsapi=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        } else if (song.video_file) {
+            container.innerHTML = `<video src="${song.video_file}" controls autoplay playsinline></video>`;
+        } else if (song.audio_file) {
+            container.innerHTML = `<img src="${song.thumbnail}" style="width:100%; height:100%; object-fit:cover;"><audio src="${song.audio_file}" controls autoplay></audio>`;
+        }
+
+        document.getElementById('playerModal').classList.add('open');
+    }
+
+    function closePlayer() {
+        document.getElementById('mediaContainer').innerHTML = '';
+        document.getElementById('playerModal').classList.remove('open');
+    }
+
+    async function submitSongForm() {
+        const payload = {
+            sender_name: document.getElementById('subName').value,
+            phone_or_whatsapp: document.getElementById('subPhone').value,
+            song_title: document.getElementById('subTitle').value,
+            denomination_name: document.getElementById('subDenom').value,
+            youtube_or_drive_link: document.getElementById('subLink').value || null
+        };
+
+        if (!payload.sender_name || !payload.phone_or_whatsapp || !payload.song_title) {
+            document.getElementById('subStatus').innerText = "Tafadhali jaza sehemu zenye alama ya nyota (*).";
+            return;
+        }
+
+        const res = await fetch('/api/submit-song/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+            document.getElementById('subStatus').innerText = "✅ Asante! Wimbo wako umetumwa, tutaukagua na kuupakia hivi punde.";
+            document.getElementById('subName').value = '';
+            document.getElementById('subPhone').value = '';
+            document.getElementById('subTitle').value = '';
+            document.getElementById('subLink').value = '';
+        } else {
+            document.getElementById('subStatus').innerText = "❌ Kuna tatizo limetokea, jaribu tena.";
+        }
+    }
+
+    loadDenominations();
+    loadSongs();
+</script>
+</body>
+</html>
