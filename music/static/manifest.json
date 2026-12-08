@@ -1,16 +1,24 @@
 {
-  "name": "Nyimbo za Dini",
-  "short_name": "NyimboDini",
+  "name": "NYIMBO ZA DINI",
+  "short_name": "NYIMBO DINI",
+  "description": "App ya kusikiliza na kutazama nyimbo za dini, kwaya, na tenzi za rohoni.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#121212",
+  "background_color": "#090d16",
   "theme_color": "#d4af37",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3844/3844724.png",
+      "src": "/static/icon.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/static/icon.jpg",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     }
   ]
 }
