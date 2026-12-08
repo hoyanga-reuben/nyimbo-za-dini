@@ -1,21 +1,44 @@
-const CACHE_NAME = 'gospel-app-v1';
-const STATIC_ASSETS = [
+const CACHE_NAME = 'nyimbo-dini-v2';
+const OFFLINE_MEDIA_CACHE = 'nyimbo-offline-media-v1';
+
+const APP_SHELL = [
   '/',
-  '/static/manifest.json'
+  '/manifest.json',
+  '/static/icon.png'
 ];
 
-// Hifadhi muonekano wa msingi app ikifunguliwa mara ya kwanza
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS))
+    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL))
   );
+  self.skipWaiting();
 });
 
-// Rudisha data kutoka kwenye cache kama hakuna mtandao
+self.addEventListener('activate', event => {
+  event.waitUntil(clients.claim());
+});
+
 self.addEventListener('fetch', event => {
+  const url = new URL(event.request.url);
+
+  // 1. Kama ni ombi la API (/api/songs/ au /api/denominations/), jaribu mtandao kwanza, ukikosa tumia cache (Offline)
+  if (url.pathname.startsWith('/api/') && event.request.method === 'GET') {
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          return response;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // 2. Kama ni wimbo uliopakuliwa (Offline Media Cache) au mafaili ya app
   event.respondWith(
-    caches.match(event.request).then(cachedResponse => {
-      return cachedResponse || fetch(event.request);
+    caches.match(event.request).then(cached => {
+      return cached || fetch(event.request);
     })
   );
 });
