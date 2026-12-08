@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nyimbo-v3';
+const CACHE_NAME = 'nyimbo-v4';
 const OFFLINE_MEDIA_CACHE = 'nyimbo-offline-media-v1';
 
 const APP_SHELL = [
