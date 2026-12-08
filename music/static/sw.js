@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nyimbo-dini-v2';
+const CACHE_NAME = 'nyimbo-v3';
 const OFFLINE_MEDIA_CACHE = 'nyimbo-offline-media-v1';
 
 const APP_SHELL = [
@@ -14,15 +14,27 @@ self.addEventListener('install', event => {
   self.skipWaiting();
 });
 
+// Futa cache zote za zamani (nyimbo-v1, nyimbo-v2) mara moja
 self.addEventListener('activate', event => {
-  event.waitUntil(clients.claim());
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME && key !== OFFLINE_MEDIA_CACHE)
+          .map(key => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
 
-  // 1. Kama ni ombi la API (/api/songs/ au /api/denominations/), jaribu mtandao kwanza, ukikosa tumia cache (Offline)
-  if (url.pathname.startsWith('/api/') && event.request.method === 'GET') {
+  // 1. Ukurasa mkuu (/) na API: Jaribu mtandao kwanza (Network-First) ili mabadiliko yaonekana mara moja
+  if (
+    event.request.method === 'GET' &&
+    (url.pathname === '/' || url.pathname.startsWith('/api/'))
+  ) {
     event.respondWith(
       fetch(event.request)
         .then(response => {
@@ -35,7 +47,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 2. Kama ni wimbo uliopakuliwa (Offline Media Cache) au mafaili ya app
+  // 2. Picha, nyimbo zilizopakuliwa (Offline Media), na mafaili mengine: Cache-First
   event.respondWith(
     caches.match(event.request).then(cached => {
       return cached || fetch(event.request);
