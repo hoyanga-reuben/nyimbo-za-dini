@@ -8,7 +8,6 @@
     <link rel="icon" href="/static/icon.png">
     <link rel="apple-touch-icon" href="/static/icon.png">
     <title>Nyimbo za Dini</title>
-    <!-- Fonti za Kifahari za Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +15,7 @@
         :root {
             --bg-deep: #090d16;
             --bg-surface: #111827;
-            --glass: rgba(23, 32, 53, 0.65);
+            --glass: rgba(23, 32, 53, 0.72);
             --glass-border: rgba(245, 197, 66, 0.18);
             --gold-light: #fde68a;
             --gold: #f5c542;
@@ -26,7 +25,7 @@
             --green: #10b981;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -36,7 +35,7 @@
 
         html, body {
             width: 100%;
-            max-width: 100vw;
+            max-width: 100%;
             overflow-x: hidden;
         }
 
@@ -47,23 +46,24 @@
                 radial-gradient(circle at 85% 20%, rgba(30, 58, 138, 0.22) 0%, transparent 50%);
             background-attachment: fixed;
             color: var(--text-main);
-            padding-bottom: 105px;
+            padding-bottom: 85px;
             min-height: 100vh;
+            font-size: 13px;
         }
 
-        /* HEADER YA KIFAHARI */
+        /* HEADER */
         header {
-            padding: 14px 16px;
+            padding: 10px 14px;
             position: sticky;
             top: 0;
-            background: rgba(9, 13, 22, 0.92);
+            background: rgba(9, 13, 22, 0.94);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             z-index: 20;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             border-bottom: 1px solid var(--glass-border);
             width: 100%;
         }
@@ -71,25 +71,25 @@
         .brand-box {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             min-width: 0;
             flex: 1;
         }
 
         .logo-ring {
             flex-shrink: 0;
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            padding: 2px;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            padding: 1.5px;
             background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
-            box-shadow: 0 4px 15px rgba(245, 197, 66, 0.25);
+            box-shadow: 0 2px 10px rgba(245, 197, 66, 0.25);
         }
 
         .logo-ring img {
             width: 100%;
             height: 100%;
-            border-radius: 10px;
+            border-radius: 8.5px;
             object-fit: cover;
             display: block;
         }
@@ -101,23 +101,23 @@
 
         .brand-text h1 {
             font-family: 'Cinzel', serif;
-            font-size: clamp(16px, 4.5vw, 20px);
+            font-size: 15px;
             font-weight: 800;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             background: linear-gradient(to right, #fffbeb 0%, #fde68a 40%, #f5c542 75%, #d97706 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            line-height: 1.2;
+            line-height: 1.15;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .brand-sub {
-            font-size: clamp(10px, 2.8vw, 11px);
+            font-size: 10px;
             color: var(--text-muted);
             display: block;
-            margin-top: 2px;
+            margin-top: 1px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -125,9 +125,9 @@
 
         .net-status {
             flex-shrink: 0;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 600;
-            padding: 4px 10px;
+            padding: 3px 8px;
             border-radius: 20px;
             background: rgba(16, 185, 129, 0.12);
             border: 1px solid rgba(16, 185, 129, 0.3);
@@ -143,7 +143,7 @@
         /* SEHEMU KUU */
         .section {
             display: none;
-            padding: 14px 14px 0;
+            padding: 12px 12px 0;
             width: 100%;
             max-width: 720px;
             margin: 0 auto;
@@ -153,17 +153,17 @@
         /* HERO FEATURED CARD */
         .hero-banner {
             background: linear-gradient(135deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
-            border: 1px solid rgba(245, 197, 66, 0.35);
-            border-radius: 18px;
-            padding: 15px;
-            margin-bottom: 16px;
+            border: 1px solid rgba(245, 197, 66, 0.32);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             width: 100%;
         }
 
@@ -175,23 +175,23 @@
 
         .hero-tag {
             display: inline-block;
-            font-size: 10px;
+            font-size: 9px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.6px;
             color: var(--gold);
             background: rgba(245, 197, 66, 0.12);
-            padding: 3px 9px;
-            border-radius: 8px;
-            margin-bottom: 6px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            margin-bottom: 4px;
         }
 
         .hero-title {
-            font-size: clamp(14px, 4vw, 17px);
+            font-size: 13px;
             font-weight: 700;
             color: #fff;
-            margin-bottom: 3px;
-            line-height: 1.3;
+            margin-bottom: 2px;
+            line-height: 1.25;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -199,9 +199,9 @@
         }
 
         .hero-artist {
-            font-size: clamp(12px, 3.2vw, 13px);
+            font-size: 11px;
             color: var(--text-muted);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -210,74 +210,73 @@
         .hero-play-btn {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             background: linear-gradient(135deg, var(--gold-light), var(--gold));
             color: #090d16;
             font-weight: 700;
-            font-size: 12.5px;
-            padding: 8px 16px;
-            border-radius: 25px;
+            font-size: 11px;
+            padding: 6px 13px;
+            border-radius: 20px;
             border: none;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(245, 197, 66, 0.3);
         }
 
         .hero-thumb {
-            width: 76px;
-            height: 76px;
+            width: 58px;
+            height: 58px;
             flex-shrink: 0;
-            border-radius: 14px;
+            border-radius: 11px;
             object-fit: cover;
-            border: 1.5px solid rgba(245, 197, 66, 0.4);
+            border: 1px solid rgba(245, 197, 66, 0.4);
             z-index: 1;
         }
 
         /* SEARCH BAR */
         .search-wrap {
             position: relative;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             width: 100%;
         }
         .search-wrap span {
             position: absolute;
-            left: 14px;
+            left: 12px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--gold);
-            font-size: 14px;
+            font-size: 12px;
         }
         .search-box, .form-input {
             width: 100%;
-            padding: 12px 14px;
-            border-radius: 14px;
+            padding: 10px 12px;
+            border-radius: 12px;
             border: 1px solid var(--glass-border);
             background: var(--glass);
             color: white;
-            font-size: 14px;
+            font-size: 12.5px;
             outline: none;
         }
-        .search-box { padding-left: 38px; }
+        .search-box { padding-left: 34px; }
         .search-box:focus, .form-input:focus { border-color: var(--gold); }
-        .form-input { margin-bottom: 12px; }
+        .form-input { margin-bottom: 10px; }
 
-        /* MADHEHEBU CHIPS (YANAYOJIPANGA VIZURI KWENYE SIMU) */
+        /* MADHEHEBU CHIPS */
         .chips {
             display: flex;
             flex-wrap: wrap;
-            gap: 7px;
-            padding: 2px 0 14px;
+            gap: 6px;
+            padding: 2px 0 12px;
             width: 100%;
         }
         .chip {
-            padding: 7px 12px;
-            border-radius: 18px;
+            padding: 5px 10px;
+            border-radius: 14px;
             background: var(--glass);
             color: var(--text-muted);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: clamp(11.5px, 3.2vw, 13px);
+            font-size: 11px;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
         }
         .chip.active {
             background: linear-gradient(135deg, var(--gold-light), var(--gold));
@@ -288,18 +287,18 @@
 
         /* ORODHA YA NYIMBO */
         .section-heading {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.7px;
             color: var(--text-muted);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .song-list {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
             width: 100%;
         }
 
@@ -307,10 +306,9 @@
             display: flex;
             align-items: center;
             background: var(--glass);
-            backdrop-filter: blur(8px);
-            padding: 10px;
-            border-radius: 15px;
-            gap: 11px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            gap: 10px;
             cursor: pointer;
             border: 1px solid rgba(255, 255, 255, 0.06);
             width: 100%;
@@ -319,10 +317,10 @@
         .song-card:active { transform: scale(0.985); }
 
         .song-card img {
-            width: 54px;
-            height: 54px;
+            width: 44px;
+            height: 44px;
             flex-shrink: 0;
-            border-radius: 11px;
+            border-radius: 9px;
             object-fit: cover;
             background: #1e293b;
         }
@@ -332,33 +330,28 @@
             min-width: 0;
         }
         .song-title {
-            font-size: clamp(13.5px, 3.8vw, 15px);
+            font-size: 12.5px;
             font-weight: 700;
             color: #fff;
-            margin-bottom: 3px;
+            margin-bottom: 2px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
         .song-artist {
-            font-size: clamp(11.5px, 3.2vw, 12.5px);
+            font-size: 11px;
             color: var(--text-muted);
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        .badge-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-        }
         .badge {
             display: inline-block;
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 600;
-            padding: 2px 8px;
-            border-radius: 7px;
+            padding: 2px 7px;
+            border-radius: 6px;
             background: rgba(245, 197, 66, 0.12);
             color: var(--gold-light);
             border: 1px solid rgba(245, 197, 66, 0.2);
@@ -371,11 +364,12 @@
             background: rgba(16, 185, 129, 0.15);
             color: #34d399;
             border-color: rgba(16, 185, 129, 0.3);
+            margin-left: 3px;
         }
 
         .play-circle {
-            width: 34px;
-            height: 34px;
+            width: 28px;
+            height: 28px;
             flex-shrink: 0;
             border-radius: 50%;
             background: rgba(245, 197, 66, 0.12);
@@ -384,37 +378,37 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
+            font-size: 10px;
         }
 
         /* INFO CARDS & BUTTONS */
         .info-card {
             background: var(--glass);
-            padding: 18px;
-            border-radius: 18px;
-            margin-bottom: 14px;
+            padding: 15px;
+            border-radius: 14px;
+            margin-bottom: 12px;
             border: 1px solid var(--glass-border);
             width: 100%;
         }
         .info-card h2 {
             font-family: 'Cinzel', serif;
             color: var(--gold);
-            font-size: clamp(16px, 4.2vw, 18px);
-            margin-bottom: 8px;
+            font-size: 15px;
+            margin-bottom: 6px;
         }
         .info-card p {
             color: #cbd5e1;
-            font-size: 13.5px;
-            line-height: 1.55;
-            margin-bottom: 12px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            margin-bottom: 10px;
         }
         .btn-gold, .btn-green {
             width: 100%;
-            padding: 13px;
-            border-radius: 28px;
+            padding: 11px;
+            border-radius: 24px;
             border: none;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 12.5px;
             cursor: pointer;
             text-align: center;
             display: block;
@@ -427,37 +421,37 @@
         .btn-green {
             background: #10b981;
             color: #fff;
-            margin-top: 10px;
+            margin-top: 8px;
         }
 
         /* FLOATING BOTTOM NAVIGATION */
         .bottom-nav {
             position: fixed;
-            bottom: 10px;
-            left: 12px;
-            right: 12px;
+            bottom: 8px;
+            left: 10px;
+            right: 10px;
             max-width: 500px;
             margin: 0 auto;
-            background: rgba(15, 23, 42, 0.95);
+            background: rgba(15, 23, 42, 0.96);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--glass-border);
-            border-radius: 22px;
+            border-radius: 18px;
             display: flex;
             justify-content: space-around;
-            padding: 8px 4px;
+            padding: 6px 4px;
             z-index: 50;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
         }
         .nav-item {
             color: var(--text-muted);
             text-align: center;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 500;
             cursor: pointer;
             flex: 1;
             padding: 4px 2px;
-            border-radius: 14px;
+            border-radius: 12px;
         }
         .nav-item.active {
             color: var(--gold);
@@ -465,26 +459,22 @@
             background: rgba(245, 197, 66, 0.12);
         }
         .nav-icon {
-            font-size: 18px;
+            font-size: 16px;
             display: block;
-            margin-bottom: 2px;
+            margin-bottom: 1px;
         }
 
-        /* FULLSCREEN PLAYER MODAL (IMEBORESHWA KWA SIMU) */
+        /* FULLSCREEN PLAYER MODAL */
         .player-modal {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             background: var(--bg-deep);
-            background-image: radial-gradient(circle at 50% 0%, rgba(245, 197, 66, 0.15) 0%, transparent 55%);
             z-index: 9999;
             overflow-y: auto;
-            padding: 14px;
+            padding: 12px;
         }
         .player-modal.open {
             display: block;
@@ -492,44 +482,42 @@
         .player-inner {
             max-width: 720px;
             margin: 0 auto;
-            padding-bottom: 40px;
+            padding-bottom: 35px;
         }
         .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .close-btn {
             flex-shrink: 0;
             background: var(--glass);
             border: 1px solid var(--glass-border);
             color: white;
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-size: 12.5px;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 11.5px;
             font-weight: 600;
             cursor: pointer;
         }
 
-        /* MEDIA BOX YENYE UREFU KAMILI KWENYE SIMU NA KOMPYUTA */
+        /* VIDEO & AUDIO CONTAINER */
         .media-box {
             position: relative;
             width: 100%;
-            padding-bottom: 56.25%; /* 16:9 Aspect Ratio isiyobana video kwenye simu */
+            padding-bottom: 56.25%;
             height: 0;
-            margin: 0 auto 14px;
-            border-radius: 16px;
+            margin: 0 auto 12px;
+            border-radius: 14px;
             overflow: hidden;
             background: #000;
             border: 1px solid var(--glass-border);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
         }
         .media-box #yt-player,
         .media-box iframe,
-        .media-box video,
-        .media-box img {
+        .media-box video {
             position: absolute;
             top: 0;
             left: 0;
@@ -543,58 +531,54 @@
             height: auto;
             background: transparent;
             border: none;
-            box-shadow: none;
         }
         .media-box.audio-mode img {
-            position: static;
             width: 100%;
-            height: 210px;
+            height: 170px;
             object-fit: cover;
-            border-radius: 16px;
-            margin-bottom: 8px;
+            border-radius: 14px;
+            display: block;
+            margin-bottom: 6px;
         }
         audio {
             width: 100%;
+            height: 40px;
             display: block;
-            margin-top: 6px;
         }
 
         #playerTitle {
-            font-size: clamp(16px, 4.5vw, 20px);
+            font-size: 15px;
             font-weight: 700;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             line-height: 1.3;
         }
         #playerArtist {
             color: var(--text-muted);
-            font-size: clamp(12.5px, 3.5vw, 14px);
-            margin-bottom: 12px;
+            font-size: 12px;
+            margin-bottom: 10px;
         }
 
-        /* VITUFE VYA PLAYER (GRID SAFI KWENYE SIMU) */
+        /* VITUFE VYA PLAYER */
         .controls-bar {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin: 12px 0 16px;
+            gap: 6px;
+            margin: 10px 0 14px;
             width: 100%;
         }
-        @media (min-width: 600px) {
-            .controls-bar {
-                grid-template-columns: repeat(5, 1fr);
-            }
-        }
         .ctrl-btn {
-            padding: 10px 6px;
-            border-radius: 12px;
+            padding: 8px 4px;
+            border-radius: 10px;
             border: 1px solid var(--glass-border);
             background: var(--glass);
             color: var(--text-main);
-            font-size: clamp(11px, 3vw, 12px);
+            font-size: 10.5px;
             font-weight: 600;
             cursor: pointer;
             text-align: center;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .ctrl-btn.active {
             background: rgba(245, 197, 66, 0.18);
@@ -610,22 +594,39 @@
         .lyrics-box {
             background: var(--glass);
             border: 1px solid var(--glass-border);
-            padding: 16px;
-            border-radius: 16px;
+            padding: 14px;
+            border-radius: 14px;
             width: 100%;
         }
         .lyrics-box h3 {
             font-family: 'Cinzel', serif;
             color: var(--gold);
-            font-size: 14px;
-            margin-bottom: 8px;
+            font-size: 13px;
+            margin-bottom: 6px;
         }
         .lyrics-text {
-            font-size: clamp(13.5px, 3.8vw, 15px);
-            line-height: 1.75;
+            font-size: 12.5px;
+            line-height: 1.7;
             white-space: pre-line;
             color: #e2e8f0;
             word-wrap: break-word;
+        }
+
+        /* MAREKEBISHO YA KIOO KIKUBWA (COMPUTER / TABLET) */
+        @media (min-width: 640px) {
+            body { font-size: 14px; }
+            .brand-text h1 { font-size: 20px; }
+            .logo-ring { width: 42px; height: 42px; }
+            .hero-thumb { width: 80px; height: 80px; }
+            .hero-title { font-size: 17px; }
+            .song-card img { width: 56px; height: 56px; }
+            .song-title { font-size: 15px; }
+            .song-artist { font-size: 12.5px; }
+            .chip { font-size: 12.5px; padding: 7px 14px; }
+            .controls-bar { grid-template-columns: repeat(5, 1fr); }
+            .ctrl-btn { font-size: 12px; padding: 10px 6px; }
+            #playerTitle { font-size: 19px; }
+            .lyrics-text { font-size: 14.5px; }
         }
     </style>
 </head>
@@ -646,7 +647,6 @@
 
 <!-- TAB 1: NYIMBO -->
 <div id="tab-songs" class="section active">
-    <!-- KADI YA WIMBO WA KWANZA / PENDWA (HERO BANNER) -->
     <div id="heroContainer"></div>
 
     <div class="search-wrap">
@@ -676,7 +676,7 @@
         <input type="url" id="subLink" class="form-input" placeholder="Link ya YouTube ya wimbo (kama ipo)">
         
         <button class="btn-gold" onclick="submitSongForm()">Tuma Maombi Sasa</button>
-        <p id="subStatus" style="margin-top:12px; text-align:center; color: var(--gold); font-weight:600;"></p>
+        <p id="subStatus" style="margin-top:10px; text-align:center; color: var(--gold); font-weight:600;"></p>
     </div>
 </div>
 
@@ -685,9 +685,9 @@
     <div class="info-card">
         <h2>🙏 Changia Huduma Hii</h2>
         <p>App hii inakuletea nyimbo za dini bila usumbufu. Unaweza kusapoti gharama za uendeshaji na intaneti kwa kuchangia kiasi chochote:</p>
-        <div style="background:rgba(9,13,22,0.7); padding:15px; border-radius:14px; margin-bottom:12px; border:1px dashed var(--gold);">
+        <div style="background:rgba(9,13,22,0.7); padding:12px; border-radius:12px; margin-bottom:10px; border:1px dashed var(--gold);">
             <p style="margin:0; color:white;"><strong>Mixx by Yas:</strong> 0718184725</p>
-            <p style="margin:5px 0 0; color:var(--gold);"><strong>Jina:</strong> REUBEN HOYANGA</p>
+            <p style="margin:4px 0 0; color:var(--gold);"><strong>Jina:</strong> REUBEN HOYANGA</p>
         </div>
     </div>
 
@@ -731,7 +731,7 @@
             <button class="ctrl-btn" id="btnRepeat" onclick="toggleRepeat()">🔁 Jirudie: OFF</button>
             <button class="ctrl-btn" onclick="playNext()">Mbele ⏭️</button>
             <button class="ctrl-btn active" id="btnAutoNext" onclick="toggleAutoNext()">⏭️ Next: ON</button>
-            <button class="ctrl-btn" id="btnDownload" onclick="saveSongOffline()" style="grid-column: span 2;">📥 Hifadhi</button>
+            <button class="ctrl-btn" id="btnDownload" onclick="saveSongOffline()">📥 Hifadhi</button>
         </div>
 
         <div class="lyrics-box">
@@ -740,6 +740,7 @@
         </div>
     </div>
 </div>
+
 <script src="https://www.youtube.com/iframe_api"></script>
 
 <script>
@@ -843,7 +844,7 @@
                     <div class="hero-artist">${topSong.artist_or_choir}</div>
                     <button class="hero-play-btn" onclick="playHeroSong()">▶ Sikiliza Sasa</button>
                 </div>
-                <img src="${topSong.thumbnail}" class="hero-thumb" alt="Featured" onerror="this.src='/static/icon.jpg'">
+                <img src="${topSong.thumbnail}" class="hero-thumb" alt="Featured" onerror="this.src='/static/icon.png'">
             </div>
         `;
     }
@@ -877,7 +878,7 @@
         list.innerHTML = '';
 
         if (currentFilteredSongs.length === 0) {
-            list.innerHTML = '<p style="text-align:center; color:#94a3b8; margin-top:30px;">Hakuna nyimbo zilizopatikana.</p>';
+            list.innerHTML = '<p style="text-align:center; color:#94a3b8; margin-top:24px;">Hakuna nyimbo zilizopatikana.</p>';
             return;
         }
 
@@ -887,7 +888,7 @@
             card.className = 'song-card';
             card.onclick = () => openPlayerByIndex(index);
             card.innerHTML = `
-                <img src="${song.thumbnail}" alt="cover" onerror="this.src='/static/icon.jpg'">
+                <img src="${song.thumbnail}" alt="cover" onerror="this.src='/static/icon.png'">
                 <div class="song-info">
                     <div class="song-title">${song.title}</div>
                     <div class="song-artist">${song.artist_or_choir}</div>
@@ -929,9 +930,9 @@
             vid.playsInline = true;
             vid.onended = handleMediaEnded;
             container.appendChild(vid);
-            container.classList.add('audio-mode');
         } else if (song.audio_file) {
-            container.innerHTML = `<img src="${song.thumbnail}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='/static/icon.jpg'">`;
+            container.classList.add('audio-mode');
+            container.innerHTML = `<img src="${song.thumbnail}" alt="cover" onerror="this.src='/static/icon.png'">`;
             const aud = document.createElement('audio');
             aud.src = song.audio_file;
             aud.controls = true;
@@ -940,7 +941,8 @@
             container.appendChild(aud);
         } else if (song.youtube_video_id) {
             if (!navigator.onLine) {
-                container.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;color:#cbd5e1;">Huna intaneti kwa sasa. Video za YouTube zinahitaji intaneti, lakini unaweza kusoma maneno (Lyrics) hapa chini!</div>`;
+                container.classList.add('audio-mode');
+                container.innerHTML = `<div style="padding:18px;text-align:center;color:#cbd5e1;background:rgba(23,32,53,0.8);border-radius:12px;">Huna intaneti kwa sasa. Video za YouTube zinahitaji intaneti, lakini unaweza kusoma maneno (Lyrics) hapa chini!</div>`;
             } else {
                 const playerDiv = document.createElement('div');
                 playerDiv.id = 'yt-player';
@@ -1010,7 +1012,7 @@
             btn.innerText = '✅ Imehifadhiwa';
             btn.classList.add('saved');
         } else {
-            btn.innerText = (song.audio_file || song.video_file) ? '📥 Pakua Offline' : '⭐ Hifadhi Wimbo';
+            btn.innerText = (song.audio_file || song.video_file) ? '📥 Pakua Offline' : '⭐ Hifadhi';
             btn.classList.remove('saved');
         }
     }
