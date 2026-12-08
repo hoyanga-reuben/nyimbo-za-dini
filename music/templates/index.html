@@ -235,23 +235,20 @@
         /* MADHEHEBU CHIPS */
         .chips {
             display: flex;
+            flex-wrap: wrap;
             gap: 8px;
-            overflow-x: auto;
-            padding: 2px 0 16px;
-            scrollbar-width: none;
-        }
-        .chips::-webkit-scrollbar { display: none; }
-        .chip {
-            padding: 8px 16px;
-            border-radius: 22px;
-            background: var(--glass);
-            color: var(--text-muted);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            white-space: nowrap;
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
+            padding: 4px 0 16px;
+      }
+       .chip {
+           padding: 8px 14px;
+           border-radius: 20px;
+           background: var(--glass);
+           color: var(--text-muted);
+           border: 1px solid rgba(255, 255, 255, 0.08);
+           font-size: 13px;
+           font-weight: 500;
+           cursor: pointer;
+           transition: all 0.2s ease;
         }
         .chip.active {
             background: linear-gradient(135deg, var(--gold-light), var(--gold));
